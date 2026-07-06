@@ -15,7 +15,7 @@ const HomePage = () => {
   const prints = products.filter((p) => p.art_type === "photographic print");
 
   useEffect(() => {
-    fetch("http://localhost:3001/api/products")
+    fetch(`${process.env.REACT_APP_SERVER_URL}/products`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch products");
         return res.json();

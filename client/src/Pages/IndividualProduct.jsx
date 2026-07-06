@@ -22,7 +22,7 @@ const IndividualProduct = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3001/api/products/${id}`)
+    fetch(`${process.env.REACT_APP_SERVER_URL}/api/products/${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch product");
         return res.json();
@@ -38,12 +38,16 @@ const IndividualProduct = () => {
   }, [id]);
 
   const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this product?")) return;
+    if (!window.confirm("Are you sure you want to delete this product?"))
+      return;
     try {
-      const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/products/${id}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
+      const res = await fetch(
+        `${process.env.REACT_APP_SERVER_URL}/api/products/${id}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Delete failed");
       alert("Product deleted successfully!");
@@ -54,7 +58,8 @@ const IndividualProduct = () => {
 
   if (loading) return <p style={{ padding: "80px 48px" }}>Loading…</p>;
   if (error) return <p style={{ padding: "80px 48px" }}>Error: {error}</p>;
-  if (!product) return <p style={{ padding: "80px 48px" }}>No product found.</p>;
+  if (!product)
+    return <p style={{ padding: "80px 48px" }}>No product found.</p>;
 
   return (
     <div className="product-page">
@@ -65,14 +70,12 @@ const IndividualProduct = () => {
       )}
 
       <div className="product-layout">
-
         <div className="product-image-panel">
           <ProductImageCarousel product={product} />
         </div>
 
         <div className="product-info-panel">
           <div className="product-info-inner">
-
             <span className="product-art-label">
               {artTypeLabel(product.art_type)}
             </span>
@@ -91,7 +94,6 @@ const IndividualProduct = () => {
               addToCart={addToCart}
               removeFromCart={removeFromCart}
             />
-
           </div>
         </div>
       </div>
