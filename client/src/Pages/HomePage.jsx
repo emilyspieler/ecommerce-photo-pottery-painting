@@ -15,20 +15,28 @@ const HomePage = () => {
   const prints = products.filter((p) => p.art_type === "photographic print");
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_SERVER_URL}/products`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch products");
-        return res.json();
-      })
-      .then((data) => {
-        setProducts(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
-  }, []);
+  fetch(`${process.env.REACT_APP_SERVER_URL}/products`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json",
+    },
+  })
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error("Failed to fetch products");
+      }
+      return res.json();
+    })
+    .then((data) => {
+      setProducts(data);
+      setLoading(false);
+    })
+    .catch((err) => {
+      setError(err.message);
+      setLoading(false);
+    });
+}, []);
 
   if (loading) return <p className="loading-state">Loading products...</p>;
   if (error) return <p className="loading-state">Error: {error}</p>;
